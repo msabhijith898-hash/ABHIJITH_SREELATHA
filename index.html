@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="Abhijith — Independent Filmmaker and Storyteller. Explore films, visual stories and creative work.">
+<title>ABHIJITH. — Filmmaker & Storyteller</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --white: #f2f0ec;
+  --muted: #92908d;
+  --red: #bd3434;
+  --line: #292929;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  background: rgba(11,11,11,.8);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: var(--red); }
+
+nav { display: flex; gap: 35px; }
+
+nav a {
+  color: #c4c1bd;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--red); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  max-height: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 10% 80px;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.48)),
+    linear-gradient(0deg, #0b0b0b 0%, transparent 45%),
+    url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.eyebrow {
+  color: #d75b5b;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(65px, 11vw, 145px);
+  line-height: .9;
+  letter-spacing: -8px;
+  font-weight: 600;
+}
+
+.hero h1 span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px #e9e5df;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -5px;
+}
+
+.hero-desc {
+  margin-top: 35px;
+  color: #b9b5af;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 440px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.primary-btn {
+  background: var(--red);
+  color: white;
+  padding: 16px 24px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  display: inline-block;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: #e04b4b;
+  transform: translateY(-3px);
+}
+
+.text-link {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #ddd;
+}
+
+.section {
+  padding: 110px 10%;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(34px, 5vw, 65px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  max-width: 700px;
+}
+
+.section-title em {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.works {
+  background: #101010;
+}
+
+.works-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 55px;
+}
+
+.works-intro p {
+  color: var(--muted);
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.project {
+  display: block;
+}
+
+.project-image {
+  height: 330px;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(30%);
+  transition: .5s;
+}
+
+.project:hover .project-image {
+  filter: grayscale(0%);
+}
+
+.project-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,.65), transparent 65%);
+}
+
+.project-image.one {
+  background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85');
+}
+
+.project-image.two {
+  background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1100&q=85');
+}
+
+.project-image.three {
+  background-image: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1100&q=85');
+}
+
+.project-image.four {
+  background-image: url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1100&q=85');
+}
+
+.project-number {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: white;
+}
+
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-info h3 { font-size: 17px; font-weight: 500; }
+
+.project-info p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 7px;
+  letter-spacing: 1px;
+}
+
+.project-info span { color: var(--red); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.about-copy {
+  color: #aaa7a1;
+  font-size: 15px;
+  line-height: 2;
+  margin-top: 30px;
+}
+
+.about-image {
+  min-height: 450px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.35), transparent),
+    url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85') center/cover;
+  filter: grayscale(100%);
+}
+
+.skills {
+  background: #101010;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  margin-top: 55px;
+  border: 1px solid var(--line);
+}
+
+.skill {
+  padding: 35px 25px;
+  background: #101010;
+}
+
+.skill small {
+  color: var(--red);
+  font-size: 10px;
+}
+
+.skill h3 {
+  font-size: 17px;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.contact {
+  text-align: center;
+  padding: 130px 10%;
+}
+
+.contact .section-title {
+  margin: auto;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 25px 0 35px;
+  font-size: 14px;
+}
+
+footer {
+  padding: 30px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer a:hover { color: var(--red); }
+
+@media(max-width: 700px) {
+  header { padding: 0 6%; height: 70px; }
+  .menu-btn { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    flex-direction: column;
+    background: #111;
+    gap: 25px;
+  }
+  nav.open { display: flex; }
+  .hero {
+    min-height: 700px;
+    height: 90vh;
+    padding: 120px 7% 70px;
+  }
+  .hero h1 { letter-spacing: -4px; }
+  .hero h1 span { letter-spacing: -2px; }
+  .section { padding: 80px 7%; }
+  .works-intro { display: block; }
+  .works-intro p { margin-top: 20px; }
+  .project-grid { grid-template-columns: 1fr; gap: 30px; }
+  .project-image { height: 260px; }
+  .about-grid { grid-template-columns: 1fr; gap: 35px; }
+  .about-image { min-height: 330px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .contact { padding: 100px 7%; }
+  footer { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">ABHIJITH<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#home">HOME</a>
+    <a href="#work">WORK</a>
+    <a href="#about">ABOUT</a>
+    <a href="#expertise">EXPERTISE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">INDEPENDENT FILMMAKER · STORYTELLER</div>
+  <h1>ABHIJITH<span>Creates.</span></h1>
+  <p class="hero-desc">
+    Stories. Frames. Perspectives.<br>
+    Exploring the art of storytelling through moving images.
+  </p>
+  <div class="hero-actions">
+    <a href="#work" class="primary-btn">EXPLORE MY WORK ↗</a>
+    <a href="#about" class="text-link">DISCOVER MORE ↓</a>
+  </div>
+</section>
+
+<section class="section works" id="work">
+  <div class="works-intro">
+    <div>
+      <div class="section-label">01 — SELECTED WORKS</div>
+      <h2 class="section-title">Stories I've been <em>part of.</em></h2>
+    </div>
+    <p>A selection of creative projects and visual stories. More work coming soon.</p>
+  </div>
+
+  <div class="project-grid">
+    <article class="project">
+      <div class="project-image one">
+        <span class="project-number">PROJECT — 01</span>
+      </div>
+      <div class="project-info">
+        <div><h3>Project Title One</h3><p>SHORT FILM · YEAR</p></div>
+        <span>↗</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image two">
+        <span class="project-number">PROJECT — 02</span>
+      </div>
+      <div class="project-info">
+        <div><h3>Project Title Two</h3><p>WEB SERIES · YEAR</p></div>
+        <span>↗</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image three">
+        <span class="project-number">PROJECT — 03</span>
+      </div>
+      <div class="project-info">
+        <div><h3>Project Title Three</h3><p>VISUAL PROJECT · YEAR</p></div>
+        <span>↗</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image four">
+        <span class="project-number">PROJECT — 04</span>
+      </div>
+      <div class="project-info">
+        <div><h3>Project Title Four</h3><p>CREATIVE WORK · YEAR</p></div>
+        <span>↗</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">02 — ABOUT ME</div>
+      <h2 class="section-title">Beyond the frame. <em>Into the story.</em></h2>
+      <p class="about-copy">
+        I am Abhijith, a filmmaker and storyteller with an interest
+        in the language of cinema and visual narratives.
+        <br><br>
+        I believe every frame has a purpose, every cut has a rhythm,
+        and every story has a perspective worth exploring.
+        <br><br>
+        This is a space to document my creative journey,
+        collaborations and work in cinema.
+      </p>
+    </div>
+    <div class="about-image"></div>
+  </div>
+</section>
+
+<section class="section skills" id="expertise">
+  <div class="section-label">03 — WHAT I EXPLORE</div>
+  <h2 class="section-title">My creative <em>language.</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill">
+      <small>01 / VISUALS</small>
+      <h3>Film Editing</h3>
+      <p>Rhythm, emotion, pacing and visual storytelling.</p>
+    </div>
+    <div class="skill">
+      <small>02 / STORIES</small>
+      <h3>Screenwriting</h3>
+      <p>Characters, narratives and the art of storytelling.</p>
+    </div>
+    <div class="skill">
+      <small>03 / CINEMA</small>
+      <h3>Direction</h3>
+      <p>Creative vision and cinematic expression.</p>
+    </div>
+    <div class="skill">
+      <small>04 / IMAGES</small>
+      <h3>Cinematography</h3>
+      <p>Composition, light and visual language.</p>
+    </div>
+    <div class="skill">
+      <small>05 / CREATION</small>
+      <h3>Post Production</h3>
+      <p>Colour, sound and finishing.</p>
+    </div>
+    <div class="skill">
+      <small>06 / IDEAS</small>
+      <h3>Storytelling</h3>
+      <p>Finding meaning in people, places and moments.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-label">04 — GET IN TOUCH</div>
+  <h2 class="section-title">Have a story <em>to tell?</em></h2>
+  <p>For collaborations, creative projects and conversations.</p>
+  <a class="primary-btn" href="mailto:YOUR_EMAIL@example.com">LET'S CONNECT ↗</a>
+</section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> ABHIJITH. ALL RIGHTS RESERVED.</span>
+  <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? '✕' : '☰';
+});
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  });
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
